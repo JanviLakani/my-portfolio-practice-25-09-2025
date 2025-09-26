@@ -66,14 +66,37 @@ function Header(props) {
         </div>
       </div>
 
-      <div className=" lg:hidden w-80 h-screen fixed top-0 right-0 bg-black">
-        <a href="#" className="inline-block text-2xl bg-amber-500 font-bold" onClick={() => setMenuOpen(false)}>
+       {/* drowr banavu and ene hight with aapvi and kya e close karvu ena mate close icon  */}
+
+      <div className={`lg:hidden w-80 h-screen fixed top-0 right-0 bg-black transform ${
+          openMenuBox ? "translate-x-0" : "translate-x-full"
+        }`}>
+        <a href="#" className="inline-block text-2xl bg-amber-500 font-bold" onClick={() => setOpenMenuBox(false)}>
          
           <IoCloseSharp />
         </a>
+
+        {/* add drower menu box like home and button niche  */}
+
+           <nav>
+          <ul className="font-bold pt-4 mb-5 pl-3">
+            {navLinks.map((v, i) => (
+              <li key={i} className="pt-1">
+                <a href={v.link}>{v.title}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <a
+          href="#"
+          className="bg-black dark:bg-white text-white  dark:text-black px-4 py-2 rounded-2xl mt-3"
+        >
+          Let's Talk
+        </a>
       </div>
 
-      {/* drowr banavu and ene hight with aapvi and kya e close karvu ena mate close icon  */}
+     
     </header>
   );
 }
