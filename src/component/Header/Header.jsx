@@ -1,14 +1,15 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import { ThemeContext } from "../../context/ThemeContext";
 import { MdSunny } from "react-icons/md";
 import { GoMoon } from "react-icons/go";
 import logo from "./../../assets/img/portpholio-white-logo.webp";
 import { RiMenu3Line } from "react-icons/ri";
-
+import { IoCloseSharp } from "react-icons/io5";
 
 function Header(props) {
   const theme = useContext(ThemeContext);
   console.log("theme", theme);
+  const [openMenuBox, setOpenMenuBox] = useState(false);
 
   console.log("");
 
@@ -55,11 +56,24 @@ function Header(props) {
             Click Me
           </a>
 
-          <a href="" className="text-2xl lg:hidden">
-              <RiMenu3Line/>
+          <a
+            href="#"
+            className="text-2xl lg:hidden"
+            onClick={() => setOpenMenuBox(true)}
+          >
+            <RiMenu3Line />
           </a>
         </div>
       </div>
+
+      <div className=" lg:hidden w-80 h-screen fixed top-0 right-0 bg-black">
+        <a href="#" className="inline-block text-2xl bg-amber-500 font-bold" onClick={() => setMenuOpen(false)}>
+         
+          <IoCloseSharp />
+        </a>
+      </div>
+
+      {/* drowr banavu and ene hight with aapvi and kya e close karvu ena mate close icon  */}
     </header>
   );
 }
