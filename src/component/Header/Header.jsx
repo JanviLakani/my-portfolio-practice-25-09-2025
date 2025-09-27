@@ -3,6 +3,7 @@ import { ThemeContext } from "../../context/ThemeContext";
 import { MdSunny } from "react-icons/md";
 import { GoMoon } from "react-icons/go";
 import logo from "./../../assets/img/portpholio-white-logo.webp";
+import darkLogo from "./../../assets/img/logo-black.webp"
 import { RiMenu3Line } from "react-icons/ri";
 import { IoCloseSharp } from "react-icons/io5";
 
@@ -27,8 +28,10 @@ function Header(props) {
     <header className="py-6">
       <div className="container mx-auto flex justify-between items-center">
         <div className="flex justify-between space-x-16 xl:space-x-20">
-          <a href="">
-            <img src={logo} alt="logo-img" />
+          <a href="" className="text-3xl">
+            <img src={
+              theme.theme === "light" ? darkLogo : logo
+            } alt="logo-img" />
           </a>
 
           <nav>
